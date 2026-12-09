@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: viro-anime-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: OLD_BOT_TOKEN
+        sync: false
+      - key: ADMIN_IDS
+        sync: false
+      - key: DB_PATH
+        value: bot.db
+      - key: MIGRATION_DB_PATH
+        value: migration_backup.db
+      - key: TIMEZONE
+        value: Asia/Tashkent
